@@ -1,10 +1,11 @@
 const LS_EXTRA='screenlist_extra',LS_PIN='screenlist_pin',DEFAULT_PIN='1234';
-const SECTION_ORDER=['Movie','Series','Animation','Marvel','DC'];
-const SECTION_LABEL={Movie:'Movies',Series:'Series',Animation:'Animation',Marvel:'Marvel',DC:'DC'};
+const SECTION_ORDER=['Movie','Series','Animation','Anime','Marvel','DC'];
+const SECTION_LABEL={Movie:'Movies',Series:'Series',Animation:'Animation',Anime:'Anime',Marvel:'Marvel',DC:'DC'};
 const SECTION_BLURB={
   Movie:'Live-action films',
   Series:'TV shows & series',
-  Animation:'Animated titles',
+  Animation:'Western & general animated titles',
+  Anime:'Anime series & movies',
   Marvel:'Marvel universe',
   DC:'DC universe'
 };
@@ -27,12 +28,13 @@ function sectionOf(m){
   const tags=(m.tags||[]).map(t=>String(t).toLowerCase());
   if(tags.includes('marvel')) return 'Marvel';
   if(tags.includes('dc')) return 'DC';
+  if(tags.includes('anime')) return 'Anime';
   if(m.type==='Animation') return 'Animation';
   if(m.type==='Series') return 'Series';
   return 'Movie';
 }
 function sectionCounts(){
-  const by={Movie:0,Series:0,Animation:0,Marvel:0,DC:0};
+  const by={Movie:0,Series:0,Animation:0,Anime:0,Marvel:0,DC:0};
   allMovies.forEach(m=>{by[sectionOf(m)]++});
   return by;
 }
@@ -64,7 +66,7 @@ function readUrlParams(){
   if(p.has('q')) $('q').value=p.get('q')||'';
   if(p.has('type')){
     const t=p.get('type')||'';
-    if(['','Movie','Series','Animation','Marvel','DC'].includes(t)) $('t').value=t;
+    if(['','Movie','Series','Animation','Anime','Marvel','DC'].includes(t)) $('t').value=t;
   }
   if(p.has('sort')){
     const s=p.get('sort');
@@ -126,6 +128,7 @@ function updateStats(){
     '<div class="stat"><span class="stat-num">'+allMovies.length+'</span><span class="stat-label">Titles</span></div>'+
     '<div class="stat"><span class="stat-num">'+by.Movie+'</span><span class="stat-label">Movies</span></div>'+
     '<div class="stat"><span class="stat-num">'+by.Animation+'</span><span class="stat-label">Animation</span></div>'+
+    '<div class="stat"><span class="stat-num">'+by.Anime+'</span><span class="stat-label">Anime</span></div>'+
     '<div class="stat"><span class="stat-num">'+by.Series+'</span><span class="stat-label">Series</span></div>'+
     '<div class="stat"><span class="stat-num">'+by.Marvel+'</span><span class="stat-label">Marvel</span></div>'+
     '<div class="stat"><span class="stat-num">'+by.DC+'</span><span class="stat-label">DC</span></div>'+
@@ -180,12 +183,13 @@ function cardHTML(m){
   let typeTag='';
   if(sec==='Series') typeTag='<span class="tag series">Series</span>';
   else if(sec==='Animation') typeTag='<span class="tag animation">Animation</span>';
+  else if(sec==='Anime') typeTag='<span class="tag anime">Anime</span>';
   else if(sec==='Marvel') typeTag='<span class="tag marvel">Marvel</span>';
   else if(sec==='DC') typeTag='<span class="tag dc">DC</span>';
   const localTag=m._local?'<span class="tag local">Local</span>':'';
   const extraTags=(m.tags||[]).filter(x=>{
     const t=String(x).toLowerCase();
-    return t!=='marvel'&&t!=='dc';
+    return t!=='marvel'&&t!=='dc'&&t!=='anime';
   }).map(x=>'<span class="tag">'+escapeHtml(x)+'</span>').join('');
   return '<article class="card">'+posterBlock(m)+'<div class="card-body"><h3>'+escapeHtml(m.title)+'</h3><div class="meta">'+year+'</div>'+cast+'<div class="tags">'+typeTag+localTag+extraTags+'</div></div></article>';
 }
