@@ -1,1 +1,1 @@
-PLACEHOLDER
+const POSTERS={"3 Idiots|2009":"https://m.media-amazon.com/images/M/MV5BNzc4ZWQ3NmYtODE0Ny00YTQ4LTlkZWItNTBkMGQ0MmUwMmJlXkEyXkFqcGc@._V1_QL75_UY562_CR5,0,380,562_.jpg"};
